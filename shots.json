@@ -1,0 +1,6 @@
+[
+  { "name": "1-atelier-midplay.png", "query": "?shot=play&level=0&found=4&time=118&misses=1" },
+  { "name": "2-market-midplay.png", "query": "?shot=play&level=1&found=6&time=96&misses=2" },
+  { "name": "3-glasshouse-midplay.png", "query": "?shot=play&level=2&found=7&time=141&misses=1" },
+  { "name": "4-lighthouse-midplay.png", "query": "?shot=play&level=3&found=9&time=88&misses=3" }
+]

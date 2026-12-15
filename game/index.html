@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Atelier — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <h1>The Clockmaker's Atelier</h1>
+      <p class="tagline">Spot the difference &middot; four rooms, one sharp eye</p>
+    </div>
+    <div class="hud-stats">
+      <div class="stat big" id="counter-box">
+        <span class="stat-label">Differences left</span>
+        <span class="stat-value" id="counter">8</span>
+        <span class="stat-sub" id="counter-sub">0 of 8 found</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="clock">3:00</span>
+        <div class="timebar"><div id="timebar-fill"></div></div>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="score">0</span>
+        <span class="stat-sub" id="combo"></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Misses</span>
+        <span class="stat-value" id="misses">0</span>
+        <span class="stat-sub">each costs 10s</span>
+      </div>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-hint" type="button">Hint <span id="hints-left">(3)</span> <kbd>H</kbd></button>
+      <button id="btn-pause" type="button">Pause <kbd>P</kbd></button>
+      <button id="btn-restart" type="button">Restart <kbd>R</kbd></button>
+    </div>
+  </header>
+
+  <div id="level-bar">
+    <span id="level-name">Level 1 — The Atelier</span>
+    <div id="pips" aria-label="differences found"></div>
+    <span id="level-note">Click either picture where they differ. Arrows + Enter work too.</span>
+  </div>
+
+  <main id="stage">
+    <figure class="panel" id="panel-a">
+      <div class="panel-frame">
+        <canvas id="canvas-a" width="560" height="420"></canvas>
+        <div class="markers" id="markers-a"></div>
+        <div class="reticle" id="reticle-a" hidden></div>
+      </div>
+      <figcaption>Original</figcaption>
+    </figure>
+    <figure class="panel" id="panel-b">
+      <div class="panel-frame">
+        <canvas id="canvas-b" width="560" height="420"></canvas>
+        <div class="markers" id="markers-b"></div>
+        <div class="reticle" id="reticle-b" hidden></div>
+      </div>
+      <figcaption>Twin</figcaption>
+    </figure>
+    <canvas id="lens" width="150" height="150" hidden></canvas>
+    <div id="toast" hidden></div>
+  </main>
+
+  <footer id="level-select">
+    <span>Rooms:</span>
+    <button type="button" data-level="0" class="lvl-btn active">1 · Atelier</button>
+    <button type="button" data-level="1" class="lvl-btn">2 · Night Market</button>
+    <button type="button" data-level="2" class="lvl-btn">3 · Glasshouse</button>
+    <button type="button" data-level="3" class="lvl-btn">4 · Lighthouse</button>
+    <span class="keys">Keys: arrows move &middot; Enter mark &middot; Tab switch panel &middot; H hint &middot; P pause &middot; R restart</span>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div class="overlay-card">
+      <h2 id="overlay-title">Room cleared!</h2>
+      <p id="overlay-body"></p>
+      <div class="overlay-actions">
+        <button id="btn-next" type="button">Next room</button>
+        <button id="btn-replay" type="button">Play again</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
